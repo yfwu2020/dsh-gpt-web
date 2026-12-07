@@ -1,0 +1,61 @@
+{
+  "name": "@yfwu2020/dsh-gpt-web",
+  "version": "0.2.0",
+  "description": "DSH 内嵌 ChatGPT 网页版：右侧栏标签页 / 左栏面板 / 独立浮窗，登录后直接聊天",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "src",
+    "scripts",
+    "cordis.patch.yml",
+    "README.md",
+    "icon.svg",
+    "tests",
+    "LICENSE"
+  ],
+  "author": "yfwu2020",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "chatgpt",
+    "openai",
+    "webview",
+    "sidebar",
+    "float",
+    "panel"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/smoke.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yfwu2020/dsh-gpt-web.git"
+  },
+  "homepage": "https://github.com/yfwu2020/dsh-gpt-web#readme",
+  "bugs": {
+    "url": "https://github.com/yfwu2020/dsh-gpt-web/issues"
+  }
+}

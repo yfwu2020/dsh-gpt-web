@@ -1,0 +1,9 @@
+# dsh-gpt-web 的 bundle patch：把本包插入 loader 树。
+#
+# 宿主半是空实现（index.js），真正的工作全在客户端半（lib/client.js）。
+# 装配方式与其他本地 bundle 一致：profile 的 dsh.profile.bundles 里加
+#   "@yfwu2020/dsh-gpt-web"
+# 或直接把本文件 insert 行加到 profile 的 cordis.patch.yml。
+- insert:
+    - id: gpt-web
+      name: '@yfwu2020/dsh-gpt-web'
