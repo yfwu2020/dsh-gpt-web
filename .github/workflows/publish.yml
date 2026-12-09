@@ -37,11 +37,13 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
-      # Node ≥ 22.14、npm ≥ 11.5.1 才能用 trusted publishing
+      # Node ≥ 22.14、npm ≥ 11.5.1 才能用 trusted publishing。
+      # ⚠️ 不要传 registry-url：setup-node 会写一个**空的** _authToken，
+      #    npm 于是走 token 路径、跳过 OIDC，结果是 OIDC 换取令牌 404 + 发布失败
+      #    （npm/cli#9969）。npm 本来就默认 registry.npmjs.org。
       - uses: actions/setup-node@v4
         with:
           node-version: '22.14.0'
-          registry-url: 'https://registry.npmjs.org'
 
       - name: 升级 npm 到支持 OIDC 的版本
         run: npm install -g npm@^11.5.1
