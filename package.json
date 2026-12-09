@@ -1,6 +1,6 @@
 {
   "name": "@yfwu2020/dsh-gpt-web",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "DSH 内嵌 ChatGPT 网页版：右侧栏标签页 / 左栏面板 / 独立浮窗，登录后直接聊天",
   "type": "module",
   "main": "./index.js",
